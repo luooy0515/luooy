@@ -1,0 +1,329 @@
+/* 基础样式重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+}
+
+body {
+    background-color: #0f0f1a;
+    color: #e0e0ff;
+    line-height: 1.6;
+    background-image:
+        radial-gradient(circle at 10% 20%, rgba(100, 80, 255, 0.05) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(255, 50, 150, 0.05) 0%, transparent 20%);
+}
+
+/* 导航栏 */
+.navbar {
+    background-color: rgba(15, 15, 26, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #2a2a4a;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    padding: 1rem 0;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #8a7cff;
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+}
+
+.nav-menu li {
+    margin-left: 2rem;
+}
+
+.nav-menu a {
+    color: #b0b0e0;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: color 0.3s;
+    display: flex;
+    align-items: center;
+}
+
+.nav-menu a i {
+    margin-right: 0.5rem;
+}
+
+.nav-menu a:hover {
+    color: #8a7cff;
+}
+
+/* 主页英雄区 */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 6rem 2rem 2rem;
+    background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 100%);
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    background: linear-gradient(90deg, #8a7cff, #ff6bcb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.highlight {
+    color: #8a7cff;
+    font-weight: bold;
+}
+
+.hero-content p {
+    font-size: 1.3rem;
+    max-width: 600px;
+    margin: 0 auto 2rem;
+    color: #a0a0d0;
+}
+
+.btn {
+    display: inline-block;
+    background: linear-gradient(90deg, #8a7cff, #6c5ce7);
+    color: white;
+    padding: 0.9rem 2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(138, 124, 255, 0.3);
+}
+/* 画廊区域 */
+.gallery-section,
+.about-section,
+#comments-section {
+    max-width: 1200px;
+    margin: 4rem auto;
+    padding: 0 2rem;
+}
+
+h2 {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 1rem;
+    color: #d0d0ff;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: #8888cc;
+    margin-bottom: 3rem;
+    font-style: italic;
+}
+
+.gallery-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.gallery-item {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    background-color: #1a1a2e;
+    border: 1px solid #2a2a4a;
+    transition: transform 0.4s, box-shadow 0.4s;
+}
+
+.gallery-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+}
+
+.gallery-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.gallery-item:hover .gallery-img {
+    transform: scale(1.05);
+}
+
+.item-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(15, 15, 26, 0.95), transparent);
+    color: white;
+    padding: 2rem 1.5rem 1.5rem;
+    transform: translateY(20px);
+    opacity: 0;
+    transition: transform 0.4s, opacity 0.4s;
+}
+
+.gallery-item:hover .item-overlay {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.item-overlay h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+}
+
+.item-overlay p {
+    font-size: 0.9rem;
+    color: #ccccff;
+}
+
+/* 占位符样式 */
+.gallery-item.placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #666699;
+    border: 2px dashed #444477;
+    background-color: rgba(26, 26, 46, 0.5);
+}
+
+.gallery-item.placeholder i,
+.gallery-item.placeholder p {
+    margin-bottom: 0.8rem;
+}
+
+.small-text {
+    font-size: 0.8rem;
+}
+
+.tip {
+    text-align: center;
+    margin-top: 2rem;
+    color: #8888cc;
+    font-size: 0.9rem;
+}
+
+.tip i {
+    color: #ffcc00;
+    margin-right: 0.5rem;
+}
+/* 关于区域 */
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    margin-top: 3rem;
+    background-color: rgba(26, 26, 46, 0.5);
+    padding: 3rem;
+    border-radius: 20px;
+    border: 1px solid #2a2a4a;
+}
+
+.about-text h3 {
+    color: #8a7cff;
+    margin-bottom: 1.5rem;
+    font-size: 1.8rem;
+}
+
+.about-text ul {
+    list-style: none;
+    margin: 1.5rem 0;
+}
+
+.about-text li {
+    padding: 0.5rem 0;
+    border-bottom: 1px dashed #333355;
+}
+
+.about-text li strong {
+    color: #a0a0f0;
+}
+
+.about-image img {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+/* 评论区域 */
+.comments-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.giscus-container {
+    background-color: rgba(26, 26, 46, 0.5);
+    border-radius: 15px;
+    padding: 2rem;
+    border: 1px solid #2a2a4a;
+    min-height: 300px;
+}
+/* 页脚 */
+footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    margin-top: 4rem;
+    border-top: 1px solid #2a2a4a;
+    color: #8888cc;
+    font-size: 0.9rem;
+}
+
+.footer-links a {
+    color: #a0a0f0;
+    margin: 0 1rem;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-links a:hover {
+    color: #8a7cff;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .nav-menu {
+        display: none;
+        /* 简化移动端导航 */
+    }
+
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .gallery-container {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    }
+}
